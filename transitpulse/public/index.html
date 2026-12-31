@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TransitPulse — Find Nearest Bus, Auto & Taxi</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-portal="passenger">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="3" width="16" height="14" rx="3" />
+              <path d="M4 11h16" />
+              <circle cx="8" cy="14" r="1" fill="currentColor" />
+              <circle cx="16" cy="14" r="1" fill="currentColor" />
+              <path d="M7 17v3M17 17v3" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">TransitPulse</div>
+            <div class="brand-sub" id="live-status">
+              <span class="live-dot" id="live-dot"></span>
+              <span id="live-text">Connecting...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-actions" style="font-size:0.82rem;color:var(--text-muted);font-weight:600;">
+          Live Public Transport &amp; Seat Finder
+        </div>
+      </div>
+    </header>
+
+    <main class="container" id="app-root">
+      <div class="loading-state">Loading live transit network…</div>
+    </main>
+
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

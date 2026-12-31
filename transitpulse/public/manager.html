@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TransitPulse — Fleet Manager Portal</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-portal="manager">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true" style="background:linear-gradient(135deg,#4f46e5,#4338ca);">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="3" width="16" height="14" rx="3" />
+              <path d="M4 11h16" />
+              <circle cx="8" cy="14" r="1" fill="currentColor" />
+              <circle cx="16" cy="14" r="1" fill="currentColor" />
+              <path d="M7 17v3M17 17v3" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">TransitPulse Manager</div>
+            <div class="brand-sub" id="live-status">
+              <span class="live-dot" id="live-dot"></span>
+              <span id="live-text">Connecting...</span>
+            </div>
+          </div>
+        </div>
+
+        <nav class="role-tabs hidden" id="portal-tabs" aria-label="Manager navigation">
+          <button class="role-tab active" data-tab="owner">Fleet Operations</button>
+          <button class="role-tab" data-tab="driver">Dispatch / Driver</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="btn-ghost btn-sm hidden" id="btn-portal-signout">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" id="app-root">
+      <div class="loading-state">Loading Fleet Manager Portal…</div>
+    </main>
+
+    <!-- Add Vehicle Modal -->
+    <div class="modal-backdrop hidden" id="add-vehicle-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modal-title">Add Vehicle to Fleet</h3>
+          <button class="icon-btn" id="btn-close-modal" aria-label="Close modal">✕</button>
+        </div>
+        <form id="add-vehicle-form" class="form-grid">
+          <label class="field">
+            <span>Vehicle Mode</span>
+            <select name="mode" required>
+              <option value="bus">Bus</option>
+              <option value="auto">Auto-Rickshaw</option>
+              <option value="taxi">Taxi / Cab</option>
+              <option value="metro">Metro</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Vehicle Code</span>
+            <input type="text" name="code" placeholder="e.g. 305-A" required maxlength="12" />
+          </label>
+          <label class="field field-full">
+            <span>Display Name</span>
+            <input type="text" name="name" placeholder="e.g. Airport Shuttle 305" required maxlength="50" />
+          </label>
+          <label class="field">
+            <span>Driver Name</span>
+            <input type="text" name="driverName" placeholder="e.g. Sanjay Rao" required maxlength="50" />
+          </label>
+          <label class="field">
+            <span>Plate Number</span>
+            <input type="text" name="plateNumber" placeholder="KA-01-F-9988" maxlength="20" />
+          </label>
+          <label class="field">
+            <span>Route (for Bus / Metro)</span>
+            <select name="routeId" id="modal-route-select"></select>
+          </label>
+          <label class="field">
+            <span>Starting Stop</span>
+            <select name="currentStopId" id="modal-stop-select"></select>
+          </label>
+          <label class="field">
+            <span>Total Seats</span>
+            <input type="number" name="totalSeats" value="36" min="1" max="300" required />
+          </label>
+          <label class="field">
+            <span>Seats Free Now</span>
+            <input type="number" name="availableSeats" value="36" min="0" max="300" required />
+          </label>
+          <label class="field">
+            <span>Base Fare (₹)</span>
+            <input type="number" name="baseFare" value="10" min="0" max="500" required />
+          </label>
+          <label class="field">
+            <span>Per km Fare (₹)</span>
+            <input type="number" name="perKmFare" value="3" min="0" max="100" step="0.5" required />
+          </label>
+          <label class="field field-full">
+            <span>Initial Driver Message</span>
+            <input type="text" name="note" value="Ready to transfer — boarding now" maxlength="140" />
+          </label>
+          <div class="modal-actions field-full">
+            <button type="button" class="btn-secondary" id="btn-cancel-modal">Cancel</button>
+            <button type="submit" class="btn-primary">Register Vehicle</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

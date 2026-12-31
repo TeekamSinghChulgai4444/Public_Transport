@@ -1,0 +1,14 @@
+{
+  "name": "transitpulse",
+  "version": "1.0.0",
+  "description": "Two-sided real-time public transport finder & driver seat-availability platform",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
